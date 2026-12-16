@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Marlow Family Christmas Party</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      background: #0b2418;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+      padding: 8px;
+    }
+
+    /* Main Invitation Card Frame */
+    .invitation-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: radial-gradient(circle at center, #fffef9 0%, #f5e6c8 75%, #e6cfa3 100%);
+      border: 8px solid #163e29;
+      border-radius: 18px;
+      box-shadow: 0 0 0 3px #d4af37, 0 15px 40px rgba(0, 0, 0, 0.75);
+      padding: 26px 16px 20px;
+      text-align: center;
+      color: #143625;
+      overflow: hidden;
+    }
+
+    /* Pine & Gold Corner Accents */
+    .invitation-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 2px solid rgba(212, 175, 55, 0.75);
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Animated Twinkling Lights along Top & Bottom Borders */
+    .light-strand {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .light-strand.top { top: 4px; }
+    .light-strand.bottom { bottom: 4px; }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(odd) {
+      background: #ffd166;
+      box-shadow: 0 0 8px #ffd166, 0 0 14px #ff9f1c;
+    }
+    .bulb:nth-child(even) {
+      background: #ff4d4d;
+      box-shadow: 0 0 8px #ff4d4d, 0 0 14px #b21e28;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Decorative Top Bow & Ornaments */
+    .top-garland {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -12px;
+      margin-bottom: 2px;
+      padding: 0 6px;
+      z-index: 3;
+    }
+
+    .ornament {
+      font-size: 1.5rem;
+      display: inline-block;
+      transform-origin: top center;
+      animation: sway 3s ease-in-out infinite alternate;
+    }
+    .ornament.right { animation-delay: 1.5s; }
+
+    .bow {
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(6deg); }
+    }
+
+    /* Invitation Typography */
+    .script-green {
+      font-family: 'Great Vibes', cursive;
+      color: #143625;
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .script-red {
+      font-family: 'Great Vibes', cursive;
+      color: #b21e28;
+      font-size: 3.1rem;
+      line-height: 0.95;
+      text-shadow: 1px 1px 0 rgba(212, 175, 55, 0.4);
+      margin: 2px 0;
+    }
+
+    .script-party {
+      font-family: 'Great Vibes', cursive;
+      color: #143625;
+      font-size: 2.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gold-flourish {
+      height: 2px;
+      width: 45px;
+      background: linear-gradient(90deg, transparent, #c59b27, transparent);
+    }
+
+    .date-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      color: #143625;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .details-text {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+      color: #143625;
+      margin-bottom: 8px;
+    }
+
+    /* Interactive Animated Game Zone Embedded in the Invitation */
+    .game-section {
+      position: relative;
+      margin: 8px -6px;
+      border-radius: 12px;
+      border: 2px solid #b21e28;
+      outline: 2px solid #d4af37;
+      background: linear-gradient(180deg, #1b4332 0%, #0f291e 100%);
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Red Ribbon Header of the Game Zone */
+    .ribbon-header {
+      background: linear-gradient(180deg, #c11f2a 0%, #8e1119 100%);
+      color: #fff;
+      padding: 6px 10px;
+      border-bottom: 2px solid #d4af37;
+      position: relative;
+      z-index: 4;
+    }
+
+    .ribbon-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .ribbon-sub {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #ffe8a3;
+    }
+
+    /* Mini HUD inside the game window */
+    .mini-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #fffdf7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .mini-hud span.gold {
+      color: #ffd166;
+    }
+
+    /* Canvas Window inside the Invitation */
+    #potatoCanvas {
+      display: block;
+      width: 100%;
+      height: 195px;
+      cursor: pointer;
+    }
+
+    /* Compact Mobile Controls Bar at Bottom of Game Zone */
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #102a1f;
+      border-top: 1px solid #d4af37;
+    }
+
+    .pad-btn {
+      flex: 1;
+      height: 42px;
+      background: linear-gradient(180deg, #b21e28 0%, #7d1118 100%);
+      border: 1.5px solid #d4af37;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #47070c;
+      cursor: pointer;
+    }
+
+    .pad-btn:active, .pad-btn.active {
+      transform: translateY(2px);
+      box-shadow: none;
+      background: #961720;
+    }
+
+    .game-hint {
+      font-size: 0.72rem;
+      color: #f3e5c8;
+      text-align: center;
+      line-height: 1.15;
+      padding: 0 4px;
+      min-width: 115px;
+    }
+
+    /* Lower Invitation Details */
+    .treat-line {
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 10px 0 6px;
+      color: #143625;
+    }
+
+    .snowflake-divider {
+      color: #c59b27;
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      margin: 4px 0;
+    }
+
+    .activities {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #143625;
+      margin: 4px 0;
+    }
+
+    .footer-quote {
+      color: #b21e28;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 4px;
+      padding: 0 4px;
+    }
+
+    .lantern {
+      font-size: 1.65rem;
+      animation: lanternGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanternGlow {
+      0% { filter: drop-shadow(0 0 2px #ff9f1c); }
+      100% { filter: drop-shadow(0 0 10px #ffd166); }
+    }
+
+    .merry-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.05rem;
+      color: #143625;
+      line-height: 1;
+    }
+
+    .gifts {
+      font-size: 1.6rem;
+    }
+  </style>
+<base target="_blank">
+</head>
+<body>
+
+  <div class="invitation-frame">
+    <!-- Twinkling Lights -->
+    <div class="light-strand top" id="top-lights"></div>
+    <div class="light-strand bottom" id="bottom-lights"></div>
+
+    <!-- Top Holly, Ornaments & Red Bow -->
+    <div class="top-garland">
+      <span class="ornament">🎄</span>
+      <span class="bow">🎀</span>
+      <span class="ornament right">🔔</span>
+    </div>
+
+    <!-- Invitation Header -->
+    <div class="script-green">Our Annual Family</div>
+    <div class="script-red">Christmas</div>
+    <div class="script-party">
+      <span class="gold-flourish"></span>
+      <span>Party</span>
+      <span class="gold-flourish"></span>
+    </div>
+
+    <div class="date-text">December 18th</div>
+    <div class="details-text">
+      Starting at 5:00 PM<br>
+      The Marlow House
+    </div>
+
+    <!-- Interactive Animated Game Built Into the Baked Potato Bar Ribbon -->
+    <div class="game-section">
+      <div class="ribbon-header">
+        <div class="ribbon-title">Baked Potato Bar –</div>
+        <div class="ribbon-sub">catch your favorite toppings!</div>
+      </div>
+
+      <div class="mini-hud">
+        <div>Toppings: <span class="gold" id="score">0</span></div>
+        <div id="status-msg" class="gold">Load the Potato!</div>
+        <div>Best: <span class="gold" id="best-score">0</span></div>
+      </div>
+
+      <canvas id="potatoCanvas"></canvas>
+
+      <!-- Mobile Touch Controls -->
+      <div class="mobile-controls">
+        <button class="pad-btn" id="btn-left" aria-label="Move Left">◀</button>
+        <div class="game-hint">Catch 🧀🥓🥦🧈<br>Dodge burnt 🪨</div>
+        <button class="pad-btn" id="btn-right" aria-label="Move Right">▶</button>
+      </div>
+    </div>
+
+    <!-- Lower Invitation Details -->
+    <div class="treat-line">Bring a Christmas treat to share</div>
+    <div class="snowflake-divider">── ❄ ──</div>
+
+    <div class="activities">
+      White Elephant Gift Exchange<br>
+      Fun Christmas games
+    </div>
+    <div class="snowflake-divider">── ❄ ──</div>
+
+    <div class="footer-quote">
+      The best part of Christmas<br>
+      is spending it together.
+    </div>
+
+    <div class="bottom-row">
+      <span class="lantern">🏮</span>
+      <span class="merry-text">Merry Christmas!</span>
+      <span class="gifts">🎁</span>
+    </div>
+  </div>
+
+  <script>
+    // Populate twinkling light bulbs
+    ['top-lights', 'bottom-lights'].forEach(id => {
+      const container = document.getElementById(id);
+      for (let i = 0; i < 16; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        container.appendChild(bulb);
+      }
+    });
+
+    const canvas = document.getElementById('potatoCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best-score');
+    const statusEl = document.getElementById('status-msg');
+
+    let score = 0;
+    let bestScore = 0;
+    let items = [];
+    let floatingText = [];
+    let snow = [];
+    let spawnTimer = 0;
+    let lastTime = 0;
+    let stackedToppings = []; // Visual toppings piled on the baked potato!
+    const keys = { left: false, right: false };
+
+    // Player: Foil-wrapped Baked Potato
+    const potato = {
+      x: 0,
+      y: 0,
+      width: 82,
+      height: 36,
+      speed: 340
+    };
+
+    const toppingsList = [
+      { emoji: '🧀', name: 'Cheddar',  pts: 10, bad: false, color: '#ffd166' },
+      { emoji: '🥓', name: 'Bacon',    pts: 15, bad: false, color: '#ff758f' },
+      { emoji: '🥦', name: 'Broccoli', pts: 10, bad: false, color: '#80ed99' },
+      { emoji: '🧈', name: 'Butter',   pts: 10, bad: false, color: '#fff3b0' },
+      { emoji: '🌶️', name: 'Chili',    pts: 20, bad: false, color: '#ff9f1c' },
+      { emoji: '🪨', name: 'Burnt!',   pts: 0,  bad: true,  color: '#ff4d4d' }
+    ];
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      potato.y = canvas.height - 46;
+      if (potato.x === 0) {
+        potato.x = canvas.width / 2 - potato.width / 2;
+      } else {
+        potato.x = Math.max(8, Math.min(canvas.width - potato.width - 8, potato.x));
+      }
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Gentle snowfall inside the game window
+    for (let i = 0; i < 25; i++) {
+      snow.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        s: Math.random() * 25 + 15
+      });
+    }
+
+    function spawnTopping() {
+      const pick = toppingsList[Math.floor(Math.random() * toppingsList.length)];
+      items.push({
+        x: Math.random() * (canvas.width - 36) + 18,
+        y: -25,
+        size: 26,
+        speed: 115 + Math.random() * 65 + Math.min(80, score * 0.4),
+        ...pick
+      });
+    }
+
+    function addFloat(text, x, y, color) {
+      floatingText.push({ text, x, y, color, alpha: 1 });
+    }
+
+    function update(dt) {
+      // Snow animation
+      for (const f of snow) {
+        f.y += f.s * dt;
+        if (f.y > canvas.height) {
+          f.y = -4;
+          f.x = Math.random() * canvas.width;
+        }
+      }
+
+      // Move Baked Potato
+      if (keys.left) potato.x -= potato.speed * dt;
+      if (keys.right) potato.x += potato.speed * dt;
+      potato.x = Math.max(8, Math.min(canvas.width - potato.width - 8, potato.x));
+
+      // Spawn falling toppings continuously
+      spawnTimer += dt;
+      const rate = Math.max(0.55, 1.05 - score * 0.002);
+      if (spawnTimer >= rate) {
+        spawnTopping();
+        spawnTimer = 0;
+      }
+
+      // Update items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed * dt;
+
+        const hitX = it.x + 12 > potato.x && it.x - 12 < potato.x + potato.width;
+        const hitY = it.y + 14 > potato.y && it.y - 10 < potato.y + potato.height;
+
+        if (hitX && hitY) {
+          if (it.bad) {
+            addFloat('Spilled! 0', potato.x + potato.width / 2, potato.y - 10, '#ff6b6b');
+            score = 0;
+            stackedToppings = [];
+            statusEl.textContent = 'Oops! Fresh Potato!';
+          } else {
+            score += it.pts;
+            if (score > bestScore) {
+              bestScore = score;
+              bestEl.textContent = bestScore;
+            }
+            addFloat('+' + it.pts + ' ' + it.name, potato.x + potato.width / 2, potato.y - 10, it.color);
+            statusEl.textContent = score >= 100 ? 'Loaded Masterpiece!' : 'Yum! Keep going!';
+            if (stackedToppings.length < 7) {
+              stackedToppings.push({
+                emoji: it.emoji,
+                offsetX: (Math.random() - 0.5) * 42
+              });
+            }
+          }
+          scoreEl.textContent = score;
+          items.splice(i, 1);
+          continue;
+        }
+
+        if (it.y > canvas.height + 25) {
+          items.splice(i, 1);
+        }
+      }
+
+      // Floating score popups
+      for (let i = floatingText.length - 1; i >= 0; i--) {
+        const ft = floatingText[i];
+        ft.y -= 35 * dt;
+        ft.alpha -= 1.4 * dt;
+        if (ft.alpha <= 0) floatingText.splice(i, 1);
+      }
+    }
+
+    function drawBakedPotato() {
+      const cx = potato.x + potato.width / 2;
+      const cy = potato.y + potato.height / 2;
+
+      ctx.save();
+
+      // Aluminum Foil Base
+      ctx.fillStyle = '#cfd8dc';
+      ctx.strokeStyle = '#90a4ae';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 5, potato.width / 2 + 4, potato.height / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Golden Baked Potato Skin
+      ctx.fillStyle = '#a46b39';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 2, potato.width / 2 - 3, potato.height / 2 - 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fluffy Fluffy Split Center
+      ctx.fillStyle = '#fff3cd';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, potato.width / 2 - 11, potato.height / 2 - 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stacked Caught Toppings riding on the potato
+      ctx.font = '16px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      stackedToppings.forEach((top, idx) => {
+        ctx.fillText(top.emoji, cx + top.offsetX, cy - 6 - (idx % 2) * 4);
+      });
+
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Snowflakes
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      for (const f of snow) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Player Baked Potato
+      drawBakedPotato();
+
+      // Falling Toppings
+      ctx.font = '25px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const it of items) {
+        ctx.fillText(it.emoji, it.x, it.y);
+      }
+
+      // Floating Text
+      ctx.font = 'bold 14px Lora, serif';
+      for (const ft of floatingText) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.alpha);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTime) / 1000);
+      lastTime = ts;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // On-screen Mobile Controls
+    function bindPad(id, dir) {
+      const btn = document.getElementById(id);
+      const on = (e) => { e.preventDefault(); keys[dir] = true; btn.classList.add('active'); };
+      const off = (e) => { e.preventDefault(); keys[dir] = false; btn.classList.remove('active'); };
+      btn.addEventListener('touchstart', on, { passive: false });
+      btn.addEventListener('touchend', off);
+      btn.addEventListener('touchcancel', off);
+      btn.addEventListener('mousedown', on);
+      btn.addEventListener('mouseup', off);
+      btn.addEventListener('mouseleave', off);
+    }
+    bindPad('btn-left', 'left');
+    bindPad('btn-right', 'right');
+
+    // Touch-drag directly on the potato window
+    canvas.addEventListener('touchmove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const tx = e.touches[0].clientX - rect.left;
+      potato.x = Math.max(8, Math.min(canvas.width - potato.width - 8, tx - potato.width / 2));
+    }, { passive: true });
+
+    // Keyboard arrows for desktop
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+    });
+
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
